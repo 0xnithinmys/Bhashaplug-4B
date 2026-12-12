@@ -1,0 +1,31 @@
+# secrets and environments
+.env
+.venv/
+__pycache__/
+.cache/
+
+# model weights (published on Hugging Face / Kaggle instead)
+*.safetensors
+
+# raw downloads and large intermediates the pipeline regenerates
+data/raw/
+*.parquet
+data/pairs/all.jsonl
+data/rollouts/rollouts.jsonl
+data/rollouts/rollout_prompts.jsonl
+data/dpo/dpo_pairs.jsonl
+data/dpo/*_upload.jsonl
+data/teacher/teacher_in*.jsonl
+data/teacher/*.log
+data/adaptive/r4_in.jsonl
+data/**/*_id.txt
+
+# run outputs and server state
+out/
+server/cache.sqlite
+server/*.log
+server/_req.json
+server/test_out.json
+data/adaptive/full*_in.jsonl
+data/adaptive/*.log
+data/dpo/*.log

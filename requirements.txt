@@ -1,0 +1,14 @@
+# Checker, pair building, best-of-N, evaluation reports (CPU)
+sacrebleu>=2.4
+# Translation server
+fastapi
+uvicorn
+openai
+# Adaption platform steps (Adaptive Data, AutoScientist, hosted baselines)
+adaption
+python-dotenv
+huggingface_hub
+# GPU steps (rollouts, adapter evaluation): install on Colab / Kaggle
+# vllm
+# peft
+# transformers

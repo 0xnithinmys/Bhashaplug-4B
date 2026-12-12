@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BhashaPlug: code-safe website translation into 8 Indian languages</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e6ec; --bg:#f7f8fa; --brand:#0b6e4f; --bad:#b42318; --good:#067647; --hl:#257de0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,"Segoe UI","Noto Sans","Noto Sans Devanagari",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  header .wrap { padding:28px 20px 22px; }
+  h1 { margin:0 0 6px; font-size:30px; }
+  h1 span { color:var(--brand); }
+  .tag { margin:0 0 14px; font-size:18px; }
+  .links a { display:inline-block; margin:0 8px 6px 0; padding:6px 12px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-size:14px; background:#fff; }
+  .links a:hover { border-color:var(--brand); color:var(--brand); }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:20px 0; }
+  h2 { margin:0 0 4px; font-size:20px; }
+  .sub { color:var(--muted); margin:0 0 14px; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-weight:600; color:var(--muted); font-size:13px; }
+  td.n { font-variant-numeric:tabular-nums; }
+  tr.us td { font-weight:700; }
+  tr.us td:first-child { color:var(--hl); }
+  .controls { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:14px; }
+  select, textarea, button { font:inherit; }
+  select { padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  button { background:var(--brand); color:#fff; border:0; border-radius:8px; padding:8px 16px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  label { font-size:14px; }
+  .ex { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
+  .ex .src { font-family:ui-monospace,Consolas,monospace; font-size:14px; background:#f1f3f6; padding:6px 8px; border-radius:6px; word-break:break-word; }
+  .out { display:grid; grid-template-columns:200px 1fr; gap:4px 14px; margin-top:10px; font-size:15px; }
+  .out .who { color:var(--muted); font-size:14px; }
+  .out .who.us { color:var(--hl); font-weight:700; }
+  .v { font-size:13px; margin-top:2px; }
+  .ok { color:var(--good); } .no { color:var(--bad); }
+  code { font-family:ui-monospace,Consolas,monospace; background:#f1f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  .verdict { margin-top:14px; padding:12px 14px; border-radius:10px; background:#f7f8fa; border:1px solid var(--line); }
+  .verdict:empty { display:none; }
+  .verdict div { margin:3px 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  pre { background:#1d2433; color:#e8ebf2; padding:12px 14px; border-radius:8px; overflow:auto; font-size:13px; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:10px 20px 40px; }
+  @media (max-width:720px) { .grid2 { grid-template-columns:1fr; } .out { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Bhasha<span>Plug</span></h1>
+  <p class="tag">Any Indian website, in 8 Indian languages, with one line of code, without breaking anything.</p>
+  <div class="links">
+    <a href="https://huggingface.co/Nithin9585/BhashaPlug-4B" target="_blank" rel="noopener">Model</a>
+    <a href="https://www.kaggle.com/models/nithin958595/bhashaplug-4b" target="_blank" rel="noopener">Kaggle</a>
+    <a href="https://github.com/0xnithinmys/Bhashaplug-4B" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>Why this matters</h2>
+    <p class="sub" style="font-size:15px;color:var(--ink)">Website text hides code: <code>%s</code> is a slot the site fills with a number, <code>{name}</code> with the customer's name, <code>&lt;b&gt;</code> makes text bold. If a translator changes any of it, the page shows garbage. A real example from the test set, Tamil for <code>%s+ Million</code>:</p>
+    <table>
+      <tr><th></th><th>Output</th><th>Result</th></tr>
+      <tr><td>Qwen3.5-4B before training</td><td><code>%சுடர் மில்லியன்</code></td><td class="no">Broken: <code>%s</code> became "flame", the number disappears</td></tr>
+      <tr class="us"><td>BhashaPlug-4B</td><td><code>%s+ மில்லியன்</code></td><td class="ok">Correct: shows "50+ மில்லியன்"</td></tr>
+    </table>
+    <p class="sub" style="margin:12px 0 0;font-size:15px;color:var(--ink)">Google/Chrome translate jumbles sentences at every tag. Small models break code in 1.9% of strings, and even a model 100 times bigger breaks it in 0.8%. BhashaPlug-4B breaks it in <b>0.2%</b>, and its checker rejects any translation that changed code, so visitors never see a broken page. It's small enough to run free on your own server.</p>
+  </section>
+  <section>
+    <h2>WebLoc-Bench results</h2>
+    <p class="sub">1,600 held-out website strings (200 per language; 1,200 contain HTML, placeholders or URLs). Same prompt and same automatic checker for every system. Computed live from the outputs below.</p>
+    <table id="summary"><tr><td>Loading...</td></tr></table>
+    <p class="sub" style="margin:12px 0 0">Lower is better for code broken, wrong script and brand broken; higher is better for chrF++. Code broken = a tag, placeholder, URL or entity was changed, dropped or invented. chrF++ = closeness to the human translation. BhashaPlug-4B = Qwen3.5-4B + a DPO LoRA trained on Adaption AutoScientist, with the checker picking the best of 7 candidates (base model, 4 samples, round-2 and round-4 adapters).</p>
+  </section>
+
+  <section>
+    <h2>Benchmark explorer</h2>
+    <p class="sub">Real outputs from each system on the same string, with the checker's verdict.</p>
+    <div class="controls">
+      <label>Language <select id="el"></select></label>
+      <label><input type="checkbox" id="ec" checked> Only strings with code</label>
+      <label><input type="checkbox" id="ed" checked> Only where the systems disagree on code safety</label>
+      <button id="eb">Show 5 more</button>
+    </div>
+    <div id="eo"></div>
+  </section>
+
+  <section>
+    <h2>Code-safety checker</h2>
+    <p class="sub">Paste an English string and any translation of it (ChatGPT, Google Translate, a human). The same rule the plug-in uses tells you what it broke.</p>
+    <div class="grid2">
+      <label>English source<textarea id="cs" rows="4"></textarea></label>
+      <label>Translation<textarea id="co" rows="4"></textarea></label>
+    </div>
+    <div class="controls" style="margin-top:10px">
+      <label>Language <select id="cl"></select></label>
+      <button id="cb">Check</button>
+      <button class="ghost" id="cgood">Try a good example</button>
+      <button class="ghost" id="cbad">Try a broken example</button>
+    </div>
+    <div class="verdict" id="cr"></div>
+  </section>
+
+  <section>
+    <h2>Add it to a website</h2>
+    <p class="sub">One script tag. It sends each text block to your BhashaPlug server and puts the translation back only if every tag, placeholder and URL survived. Anything else stays in English, so the page never breaks.</p>
+    <pre>&lt;script src="bhashaplug.js" data-server="https://your-server" data-langs="hi,ta,te,bn,mr,kn,gu,ml"&gt;&lt;/script&gt;</pre>
+  </section>
+</main>
+<footer>Live translation needs a GPU, so this page shows recorded benchmark outputs. Run the model yourself with the server in the GitHub repo.</footer>
+
+<script>
+"use strict";
+const LANGS = { hi:["Hindi","Devanagari"], mr:["Marathi","Devanagari"], bn:["Bengali","Bengali"], ta:["Tamil","Tamil"],
+  te:["Telugu","Telugu"], kn:["Kannada","Kannada"], gu:["Gujarati","Gujarati"], ml:["Malayalam","Malayalam"] };
+// Port of bhasha/verify.py (same token rule, glossary and script check).
+const W = "[\\p{L}\\p{N}_]";
+const PROTECTED = new RegExp([
+  "<!--[\\s\\S]*?-->",
+  "</?[a-zA-Z][a-zA-Z0-9-]*(?:\\s[^<>]*?)?/?>",
+  "%(?:\\d+\\$)?[-+ 0#]*\\d*(?:\\.\\d+)?[sdifuxXeEgGc%]",
+  "\\{\\{\\s*[\\p{L}\\p{N}_.$-]+\\s*\\}\\}",
+  "\\$\\{[^}]+\\}",
+  "\\{\\s*\\$?[\\p{L}\\p{N}_.-]+\\s*\\}",
+  "\\[[a-z_]+[^\\]]*\\]",
+  "https?://[^\\s<>\"']+",
+  "[\\p{L}\\p{N}_.+-]+@[\\p{L}\\p{N}_-]+\\.[\\p{L}\\p{N}_.-]+",
+  "&(?:[a-zA-Z]+|#\\d+|#x[0-9a-fA-F]+);"].join("|"), "gu");
+const GLOSSARY = ["WordPress","WooCommerce","PayPal","Stripe","Google","Gutenberg","Jetpack","Akismet","PHP","MySQL","HTML","CSS",
+  "JavaScript","REST API","URL","SKU","UPI","Razorpay","Paytm","GST","PIN","OTP","SMS","Gravatar","RSS"];
+const PREAMBLE = /^\s*(here(?:'s| is)|sure|translation\s*:|हिंदी|in \w+:)/i;
+
+const tokens = s => s.match(PROTECTED) || [];
+const strip = s => s.replace(PROTECTED, " ");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+function count(a) { const m = new Map(); a.forEach(t => m.set(t, (m.get(t) || 0) + 1)); return m; }
+
+function check(src, out, lang) {
+  const s = count(tokens(src)), o = count(tokens(out));
+  const missing = [], extra = [];
+  s.forEach((n, t) => { if ((o.get(t) || 0) < n) missing.push(t); });
+  o.forEach((n, t) => { if ((s.get(t) || 0) < n) extra.push(t); });
+  const terms = GLOSSARY.filter(t => new RegExp("(?<!" + W + ")" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!" + W + ")", "u").test(strip(src)));
+  const lostTerms = terms.filter(t => !out.includes(t));
+  let body = strip(out); terms.forEach(t => { body = body.split(t).join(" "); });
+  const letters = body.match(/\p{L}/gu) || [];
+  const want = new RegExp("\\p{Script=" + LANGS[lang][1] + "}", "u");
+  const ratio = letters.length ? letters.filter(c => want.test(c)).length / letters.length : 1;
+  return { exact: !missing.length && !extra.length, missing, extra, lostTerms, ratio,
+           preamble: PREAMBLE.test(out) && !PREAMBLE.test(src) };
+}
+
+const yes = t => `<span class="ok">${t}</span>`, no = t => `<span class="no">${t}</span>`;
+const list = a => [...new Set(a)].map(t => `<code>${esc(t)}</code>`).join(" ");
+
+function verdictLine(src, out, lang, chrf) {
+  const c = check(src, out, lang), parts = [];
+  parts.push(c.exact ? yes("code intact") : no("code broken"));
+  if (c.missing.length) parts.push("missing " + list(c.missing));
+  if (c.extra.length) parts.push("invented " + list(c.extra));
+  parts.push(c.lostTerms.length ? no("brand changed: " + c.lostTerms.join(", ")) : yes("brands kept"));
+  parts.push(c.ratio >= 0.9 ? yes(LANGS[lang][1] + " script") : no(`wrong script (${Math.round(c.ratio * 100)}% ${LANGS[lang][1]})`));
+  if (c.preamble) parts.push(no("chatty preamble"));
+  if (chrf != null) parts.push("chrF++ " + chrf.toFixed(1));
+  return parts.join(" &nbsp;|&nbsp; ");
+}
+
+let DATA = null;
+const langOpts = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("");
+document.getElementById("el").innerHTML = langOpts;
+document.getElementById("cl").innerHTML = langOpts;
+
+function summary() {
+  const rows = DATA.rows, code = rows.filter(r => r.m > 0);
+  const pct = x => (100 * x).toFixed(1) + "%";
+  let h = "<tr><th>System</th><th>Code broken</th><th>Quality chrF++</th><th>Wrong script</th><th>Brand broken</th></tr>";
+  DATA.models.forEach((m, i) => {
+    const broken = code.filter(r => !r.o[i][1]).length / code.length;
+    const chrf = rows.reduce((a, r) => a + (r.o[i][4] || 0), 0) / rows.length;
+    const script = rows.filter(r => r.o[i][2] < 0.9).length / rows.length;
+    const brand = rows.filter(r => !r.o[i][3]).length / rows.length;
+    h += `<tr class="${m.startsWith("BhashaPlug") ? "us" : ""}"><td>${esc(m)}</td><td class="n">${pct(broken)}</td><td class="n">${chrf.toFixed(1)}</td><td class="n">${pct(script)}</td><td class="n">${pct(brand)}</td></tr>`;
+  });
+  document.getElementById("summary").innerHTML = h;
+}
+
+let pool = [], pos = 0;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function resetPool() {
+  const lang = el.value, onlyCode = ec.checked, onlyDiff = ed.checked;
+  let p = DATA.rows.filter(r => r.l === lang && (!onlyCode || r.m > 0));
+  if (onlyDiff) { const d = p.filter(r => new Set(r.o.map(o => o[1])).size > 1); if (d.length) p = d; }
+  pool = shuffle(p); pos = 0; eo.innerHTML = ""; more();
+}
+function more() {
+  const lang = el.value;
+  const html = pool.slice(pos, pos + 5).map(r => {
+    const outs = DATA.models.map((m, i) => {
+      const o = r.o[i], us = m.startsWith("BhashaPlug");
+      return `<div class="who ${us ? "us" : ""}">${esc(m)}</div><div>${esc(o[0])}<div class="v">${verdictLine(r.s, o[0], lang, o[4])}</div></div>`;
+    }).join("");
+    return `<div class="ex"><div class="src">${esc(r.s)}</div><div class="out"><div class="who">Human translation</div><div>${esc(r.r)}</div>${outs}</div></div>`;
+  }).join("");
+  eo.insertAdjacentHTML("beforeend", html || (pos ? "" : "<p>No examples for this filter.</p>"));
+  pos += 5;
+}
+
+const EX_SRC = 'You have <b>%d items</b> in your <a href="/cart">cart</a>. Pay with UPI or {payment_method}.';
+const EX_GOOD = 'आपके <a href="/cart">कार्ट</a> में <b>%d आइटम</b> हैं। UPI या {payment_method} से भुगतान करें।';
+const EX_BAD = 'आपके <a href="/कार्ट">कार्ट</a> में <b>%d आइटम</b> हैं। यूपीआई या {भुगतान_विधि} से भुगतान करें।';
+function runCheck() {
+  const s = cs.value, o = co.value, lang = cl.value;
+  if (!s.trim() || !o.trim()) { cr.innerHTML = "Paste the English source and a translation."; return; }
+  const c = check(s, o, lang);
+  cr.innerHTML = `<div>${verdictLine(s, o, lang, null).split(" &nbsp;|&nbsp; ").join("</div><div>")}</div>` +
+    (c.exact ? "" : `<div style="margin-top:8px">The BhashaPlug plug-in would refuse this translation and keep the English, so the page doesn't break.</div>`);
+}
+cs.value = EX_SRC;
+cb.onclick = runCheck;
+cgood.onclick = () => { cs.value = EX_SRC; co.value = EX_GOOD; cl.value = "hi"; runCheck(); };
+cbad.onclick = () => { cs.value = EX_SRC; co.value = EX_BAD; cl.value = "hi"; runCheck(); };
+[el, ec, ed].forEach(x => x.onchange = resetPool);
+eb.onclick = more;
+
+fetch("data.json").then(r => r.json()).then(d => { DATA = d; summary(); resetPool(); })
+  .catch(() => { document.getElementById("summary").innerHTML = "<tr><td>Could not load data.json</td></tr>"; });
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+[     6s] adapter files: 11
+[  1212s] merged + saved
+[  1932s] vllm loaded
+[  3985s] code_broken=28.5%  chrF++=26.8  wrong_script=2.9%  reward=-1.238

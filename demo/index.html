@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirana Express | BhashaPlug demo</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e6e8ee; --brand:#0b6e4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, "Noto Sans", sans-serif; color:var(--ink); background:#fafbfc; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:24px; align-items:center; }
+  header strong { color:var(--brand); font-size:20px; }
+  nav a { color:var(--ink); margin-right:16px; text-decoration:none; }
+  main { max-width:960px; margin:0 auto; padding:24px; }
+  .hero { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .price { font-weight:600; color:var(--brand); }
+  button { background:var(--brand); color:#fff; border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  input { border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; width:100%; }
+  footer { color:var(--muted); font-size:14px; padding:24px; text-align:center; }
+  code { background:#eef0f4; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Kirana Express</strong>
+  <nav><a href="/">Home</a><a href="/offers">Today's offers</a><a href="/orders">My orders</a><a href="/help">Help</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Groceries delivered in 20 minutes</h1>
+    <p>Hello {customer_name}, you have <b>%d items</b> in your cart. Free delivery on orders above ₹499 &mdash; <a href="/offers?ref=home">see today's offers</a>.</p>
+    <p>Pay securely with UPI, Paytm or Razorpay. Your OTP will be sent by SMS to <span>%s</span>.</p>
+    <label for="pin">Enter your PIN code to check delivery</label>
+    <input id="pin" placeholder="Enter 6-digit PIN code">
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Fresh tomatoes (1 kg)</h3>
+      <p>Farm-fresh, delivered the same day. <span class="price">₹{price}</span> <s>₹60</s></p>
+      <button title="Add this item to your cart">Add to cart</button>
+    </div>
+    <div class="card">
+      <h3>Basmati rice (5 kg)</h3>
+      <p>Aged long-grain rice. Save %1$s%% today, offer ends on %2$s.</p>
+      <button title="Add this item to your cart">Add to cart</button>
+    </div>
+    <div class="card">
+      <h3>Need help with an order?</h3>
+      <p>Write to <a href="mailto:support@kiranaexpress.example">support@kiranaexpress.example</a> or read our <a href="https://kiranaexpress.example/refund-policy">refund policy</a>.</p>
+      <p>Order <a href="/orders/{order_id}">#{order_id}</a> will arrive by {delivery_time}.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>This store runs on WooCommerce. The language button is BhashaPlug: one <code>&lt;script&gt;</code> tag, an open 4B model, and nothing in the page code is changed.</p>
+</footer>
+<script src="bhashaplug.js" data-server="" data-langs="hi,ta,te,bn,mr,kn,gu,ml"></script>
+</body>
+</html>
